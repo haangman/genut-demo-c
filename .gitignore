@@ -1,0 +1,4 @@
+# 빌드 산출물은 무시하되, 서비스가 clone 직후 읽는 포터블 compile DB는 커밋한다.
+# (우분투에서 cmake configure를 돌리면 절대 경로 버전으로 덮어써진다)
+build/*
+!build/compile_commands.json
