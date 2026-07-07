@@ -1,7 +1,8 @@
 #ifndef TEMPERATURE_H
 #define TEMPERATURE_H
 
-/* 온도 변환/분류. GENUT 검증용 데모 모듈. */
+/* 온도 변환/분류. GENUT 검증용 데모 모듈.
+ * 절대영도(-273.15°C / -459.67°F) 미만 입력은 절대영도로 잘라 처리한다. */
 
 typedef enum {
     TEMP_FREEZING = 0, /* < 0°C */

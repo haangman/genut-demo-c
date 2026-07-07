@@ -4,9 +4,18 @@
 
 int calc_add(int lhs, int rhs)
 {
-    /* 포화 덧셈: int 범위를 벗어나면 INT_MAX/INT_MIN으로 잘라낸다 */
-    long long sum = (long long)lhs + (long long)rhs;
+    long long sum;
 
+    /* 항등원 빠른 경로: 0을 더하면 반대쪽 값이 그대로 답이다 */
+    if (lhs == 0) {
+        return rhs;
+    }
+    if (rhs == 0) {
+        return lhs;
+    }
+
+    /* 포화 덧셈: int 범위를 벗어나면 INT_MAX/INT_MIN으로 잘라낸다 */
+    sum = (long long)lhs + (long long)rhs;
     if (sum > (long long)INT_MAX) {
         return INT_MAX;
     }
@@ -18,6 +27,10 @@ int calc_add(int lhs, int rhs)
 
 int calc_subtract(int lhs, int rhs)
 {
+    /* 항등원 빠른 경로: 0을 빼면 그대로다 */
+    if (rhs == 0) {
+        return lhs;
+    }
     /* -INT_MIN은 int로 표현할 수 없으므로 두 단계로 나눠 더한다 */
     if (rhs == INT_MIN) {
         return calc_add(calc_add(lhs, INT_MAX), 1);
@@ -36,6 +49,14 @@ int calc_divide_safe(int lhs, int rhs, int *ok)
     if (rhs == 0) {
         if (ok != 0) {
             *ok = 0;
+        }
+        return 0;
+    }
+
+    /* 빠른 경로: 0을 나누면 몫은 항상 0이다 */
+    if (lhs == 0) {
+        if (ok != 0) {
+            *ok = 1;
         }
         return 0;
     }
