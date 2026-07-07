@@ -1,12 +1,27 @@
 #include "calculator.h"
 
+#include <limits.h>
+
 int calc_add(int lhs, int rhs)
 {
-    return lhs + rhs;
+    /* 포화 덧셈: int 범위를 벗어나면 INT_MAX/INT_MIN으로 잘라낸다 */
+    long long sum = (long long)lhs + (long long)rhs;
+
+    if (sum > (long long)INT_MAX) {
+        return INT_MAX;
+    }
+    if (sum < (long long)INT_MIN) {
+        return INT_MIN;
+    }
+    return (int)sum;
 }
 
 int calc_subtract(int lhs, int rhs)
 {
+    /* -INT_MIN은 int로 표현할 수 없으므로 두 단계로 나눠 더한다 */
+    if (rhs == INT_MIN) {
+        return calc_add(calc_add(lhs, INT_MAX), 1);
+    }
     /* 덧셈 함수를 재사용한다: lhs - rhs = lhs + (-rhs) */
     return calc_add(lhs, -rhs);
 }
@@ -23,6 +38,20 @@ int calc_divide_safe(int lhs, int rhs, int *ok)
             *ok = 0;
         }
         return 0;
+    }
+
+    /* 빠른 경로: ±1로 나누면 반복 뺄셈 없이 바로 몫이 나온다 */
+    if (rhs == 1) {
+        if (ok != 0) {
+            *ok = 1;
+        }
+        return lhs;
+    }
+    if (rhs == -1 && lhs != INT_MIN) {
+        if (ok != 0) {
+            *ok = 1;
+        }
+        return calc_subtract(0, lhs);
     }
 
     /* 반복 뺄셈으로 몫을 구한다(0 방향 절삭 — C 정수 나눗셈과 동일).
