@@ -7,10 +7,10 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_library(demolib STATIC
-    src/calculator.c
-    src/string_utils.c
-    src/temperature.c
+    demo_c/src/calculator.c
+    demo_c/src/string_utils.c
+    demo_c/src/temperature.c
 )
-target_include_directories(demolib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_include_directories(demolib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/demo_c/include)
 
 enable_testing()

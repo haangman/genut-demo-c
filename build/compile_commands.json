@@ -1,17 +1,17 @@
 [
   {
     "directory": ".",
-    "command": "cc -Iinclude -std=c99 -c src/calculator.c -o build/calculator.o",
-    "file": "src/calculator.c"
+    "command": "cc -Idemo_c/include -std=c99 -c demo_c/src/calculator.c -o build/calculator.o",
+    "file": "demo_c/src/calculator.c"
   },
   {
     "directory": ".",
-    "command": "cc -Iinclude -std=c99 -c src/string_utils.c -o build/string_utils.o",
-    "file": "src/string_utils.c"
+    "command": "cc -Idemo_c/include -std=c99 -c demo_c/src/string_utils.c -o build/string_utils.o",
+    "file": "demo_c/src/string_utils.c"
   },
   {
     "directory": ".",
-    "command": "cc -Iinclude -std=c99 -c src/temperature.c -o build/temperature.o",
-    "file": "src/temperature.c"
+    "command": "cc -Idemo_c/include -std=c99 -c demo_c/src/temperature.c -o build/temperature.o",
+    "file": "demo_c/src/temperature.c"
   }
 ]
