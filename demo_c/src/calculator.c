@@ -91,3 +91,24 @@ int calc_divide_safe(int lhs, int rhs, int *ok)
     }
     return negative ? -quotient : quotient;
 }
+
+int calc_modulo_safe(int lhs, int rhs, int *ok)
+{
+    int divide_ok;
+    int quotient;
+
+    /* 몫은 calc_divide_safe에 맡기고(0 나누기 처리 포함), 나머지만 계산한다 */
+    quotient = calc_divide_safe(lhs, rhs, &divide_ok);
+    if (divide_ok == 0) {
+        if (ok != 0) {
+            *ok = 0;
+        }
+        return 0;
+    }
+
+    if (ok != 0) {
+        *ok = 1;
+    }
+    /* lhs - (몫 × rhs) — C의 % 연산과 동일하게 부호는 lhs를 따른다 */
+    return calc_subtract(lhs, quotient * rhs);
+}

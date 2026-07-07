@@ -2,8 +2,8 @@
 
 GENUT_service 전체 검증용 가상 C 프로덕트.
 
-- 소스 3개 파일 × 각 3개 함수 (총 9개 함수)
-  - `demo_c/src/calculator.c` — `calc_add`, `calc_subtract`, `calc_divide_safe`
+- 소스 3개 파일, 총 10개 함수
+  - `demo_c/src/calculator.c` — `calc_add`, `calc_subtract`, `calc_divide_safe`, `calc_modulo_safe`
   - `demo_c/src/string_utils.c` — `str_reverse_in_place`, `str_count_char`, `str_is_palindrome`
   - `demo_c/src/temperature.c` — `temp_celsius_to_fahrenheit`, `temp_fahrenheit_to_celsius`, `temp_classify`
 - 우분투에서 CMake로 빌드:
